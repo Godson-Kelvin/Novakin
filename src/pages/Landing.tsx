@@ -49,7 +49,7 @@ export default function Landing() {
           className="relative"
         >
           <div className="relative rounded-3xl overflow-hidden card-shadow border border-pink-200">
-            <img src="/hero-baby.jpg" alt="Handing over a baby with love" className="w-full h-[420px] sm:h-[500px] object-cover" />
+            <img src="/herobaby.jpg" alt="Handing over a baby with love" className="w-full h-[420px] sm:h-[500px] object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-maroon/60 via-transparent to-transparent" />
           </div>
         </motion.div>
