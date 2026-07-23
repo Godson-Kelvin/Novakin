@@ -174,7 +174,7 @@ export function SurrogateAgencyAgreement() {
 
         <Section n="1" title="Purpose">
           <p>
-            The purpose of this agreement is to establish the terms and conditions for the Surrogate to carry a child for the Hospital (Ruma Fertility Limited) through the process of surrogacy, facilitated by the Agency.
+            The purpose of this agreement is to establish the terms and conditions for the Surrogate to carry a child for the Hospital through the process of surrogacy, facilitated by the Agency.
           </p>
         </Section>
 
@@ -260,6 +260,49 @@ export function SurrogateAgencyAgreement() {
   );
 }
 
+  /* ============================================================
+     3. AGREEMENT BETWEEN PARENT AND AGENCY
+     (private — shown only to logged-in visitor / parent)
+     ============================================================ */
+  export function ParentAgencyAgreement() {
+    const download = () => {
+      const blob = new Blob([parentAgencyText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'surrogacy-agreement-parent-agency.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap gap-2 print:hidden">
+          <button onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-700 font-semibold text-xs transition">
+            <Printer className="w-3.5 h-3.5" /> Print
+          </button>
+          <button onClick={download}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-700 font-semibold text-xs transition">
+            <Download className="w-3.5 h-3.5" /> Download
+          </button>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          className="bg-white border border-pink-200 rounded-2xl p-6 sm:p-8 text-[13px] leading-relaxed text-gray-800 shadow-sm"
+        >
+          <div className="text-center border-b-2 border-pink-300 pb-4 mb-6">
+            <div className="text-xs uppercase tracking-widest text-pink-600 font-bold">NovaKin Agency Limited</div>
+            <h2 className="text-2xl sm:text-3xl font-black text-maroon mt-1">SURROGACY AGREEMENT</h2>
+          </div>
+
+          <pre className="whitespace-pre-wrap font-sans text-[13px]">{parentAgencyText}</pre>
+        </motion.div>
+      </div>
+    );
+  }
+
 /* ==================== Helpers ==================== */
 
 function Section({ n, title, children }: { n?: string; title: string; children: React.ReactNode }) {
@@ -339,7 +382,7 @@ and (Surrogate Name), hereinafter referred to as the "Surrogate".
 2.2 The Intended Parent(s) shall be financially responsible for all medical 
     expenses associated with the surrogacy.
 2.3 The Surrogate agrees to undergo all necessary medical treatments and 
-    procedures at Roma Fertility Hospital, Kumasi Asuoyeboah only.
+    procedures at the Hospital, Kumasi Asuoyeboah only.
 
 3. COMPENSATION
 3.1 In consideration of the services and risks understand by the Surrogate the 
@@ -429,4 +472,77 @@ By signing below, all parties acknowledge that they have read and understood thi
 Surrogate Printed Name: _________________ Signature: ____________ Date: _________
 Witness Printed Name:   _________________ Signature: ____________ Date: _________
 Agency Representative:  _________________ Signature: ____________ Date: _________
+`;
+
+const parentAgencyText = `SURROGACY AGREEMENT
+This Surrogacy Agreement (the "Agreement") is made and entered into on this [Date] by and 
+between: 
+1. The Agency: 
+[Agency Name] 
+[Agency Address] 
+
+2. The Intended Parents: 
+[Intended Parent 1 Name] and [Intended Parent 2 Name] 
+[Intended Parents' Address] 
+WHEREAS, the Intended Parents desire to have a child through gestational surrogacy; 
+WHEREAS, the Agency facilitates surrogacy arrangements and has identified a potential 
+Surrogate; 
+WHEREAS, the Intended Parents wish to engage the Agency's services for this purpose; 
+NOW, THEREFORE, in consideration of the mutual covenants and promises contained 
+herein, the parties agree as follows: 
+1. Services Provided by Agency: 
+The Agency agrees to provide comprehensive services to the Intended Parents, including 
+but not limited to: 
+a. Surrogate screening and matching. 
+b. Coordination of medical appointments and procedures. 
+c. Facilitation of legal consultations. 
+d. Ongoing support and counselling for all parties. 
+e. Management of financial disbursements. 
+
+2. Responsibilities of Intended Parents: 
+The Intended Parents agree to: 
+a. Pay all agreed-upon fees to the Agency and Surrogate as outlined in the financial 
+addendum. 
+b. Cooperate fully with the Agency and the medical team. 
+c. Abide by the terms of the Gestational Carrier Agreement with the Surrogate. 
+d. Provide necessary documentation as requested by the Agency. 
+
+3. Surrogate Identification and Gestational Carrier Agreement: 
+The Agency will present potential Surrogate candidates to the Intended Parents for review. 
+Upon selection of a Surrogate, a separate Gestational Carrier Agreement will be executed 
+between the Intended Parents and the Surrogate, which will detail the Surrogate's rights, 
+responsibilities, medical care, compensation, and relinquishment of parental rights. This 
+Agreement is contingent upon the execution of such Gestational Carrier Agreement. 
+
+4. Fees and Payments: 
+The Intended Parents agree to pay the Agency a total fee of 15% of the Amount been paid to 
+the Surrogate for services rendered. This fee will be paid according to the payment 
+schedule outlined in a separate Financial Addendum, which is incorporated herein by 
+reference. All payments will be managed by the Agency through an escrow account. 
+
+5. Confidentiality: 
+All parties agree to maintain the confidentiality of the surrogacy arrangement, including the 
+identities of the parties, medical information, and personal details, except as required by 
+law or for necessary medical and legal consultations. 
+
+6. Term and Termination: 
+This Agreement shall commence on the Effective Date and shall continue until the 
+completion of the surrogacy process, including the birth of the child and post-natal 
+arrangements as agreed upon. Termination clauses will be detailed in the Gestational 
+Carrier Agreement. 
+
+7. Governing Law: 
+This Agreement shall be governed by and construed in accordance with the laws of 
+[State/Country where the surrogacy will take place]. 
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first 
+written above. 
+AGENCY: 
+_________________________ 
+[Authorized Representative Name] 
+[Title] 
+INTENDED PARENTS: 
+_________________________ 
+[Intended Parent 1 Name] 
+_________________________ 
+[Intended Parent 2 Name]  
 `;

@@ -192,6 +192,11 @@ const seedUsers: User[] = [
     createdAt: new Date().toISOString(),
   },
   {
+    id: 'parent-access', role: 'visitor', category: 'patient', name: 'Parent & Agency Access',
+    email: 'visitor@novakin.com', password: 'parent123',
+    createdAt: new Date().toISOString(),
+  },
+  {
     id: 'surrogate-user-1', role: 'surrogate-user', name: 'Agency Agreement Access',
     email: 'surrogate@novakin.com', password: 'agency123',
     createdAt: new Date().toISOString(),

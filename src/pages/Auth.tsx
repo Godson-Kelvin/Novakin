@@ -48,6 +48,11 @@ export default function Auth() {
     }
     push({ type: 'success', message: `Welcome, ${res.name}!` });
     const cat = searchParams.get('cat');
+    const redirect = searchParams.get('redirect');
+    if (redirect) {
+      navigate(redirect);
+      return;
+    }
     navigate(
       validRole === 'admin' ? '/admin'
       : validRole === 'surrogate-user' ? '/surrogate-portal'
