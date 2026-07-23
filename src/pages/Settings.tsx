@@ -24,12 +24,14 @@ export default function Settings() {
   const [spermPw, setSpermPw] = useState({ old: '', new: '', confirm: '' });
   const [surrListPw, setSurrListPw] = useState({ old: '', new: '', confirm: '' });
   const [agencyPw, setAgencyPw] = useState({ old: '', new: '', confirm: '' });
+  const [parentAgencyPw, setParentAgencyPw] = useState({ old: '', new: '', confirm: '' });
 
   if (!user) return null;
 
   const eggUser = users.find(u => u.id === 'egg-access');
   const spermUser = users.find(u => u.id === 'sperm-access');
   const surrListUser = users.find(u => u.id === 'surrogate-access');
+  const parentAgencyUser = users.find(u => u.id === 'parent-access');
   const agencyUser = users.find(u => u.id === 'surrogate-user-1');
 
   const handleAdminPasswordChange = (e: FormEvent) => {
@@ -146,6 +148,17 @@ export default function Settings() {
           onSave={(e: FormEvent) => handleSharedPasswordChange(e, surrListUser, surrListPw, setSurrListPw, 'Surrogate Directory')}
         />
 
+        {/* Parent & Agency Access */}
+        <PortalSettingsSection
+          title="Parent & Agency Access"
+          icon={Key}
+          color="rose"
+          user={parentAgencyUser}
+          pw={parentAgencyPw}
+          setPw={setParentAgencyPw}
+          onSave={(e: FormEvent) => handleSharedPasswordChange(e, parentAgencyUser, parentAgencyPw, setParentAgencyPw, 'Parent & Agency Access')}
+        />
+
         {/* Agency Agreement Access */}
         <PortalSettingsSection
           title="Surrogate & Agency Agreement"
@@ -182,8 +195,8 @@ export default function Settings() {
 }
 
 function PortalSettingsSection({ title, icon: Icon, color, user, pw, setPw, onSave }: any) {
-  const bgClass = color === 'pink' ? 'bg-pink-100' : color === 'sky' ? 'bg-sky-100' : color === 'emerald' ? 'bg-emerald-100' : 'bg-teal-100';
-  const textClass = color === 'pink' ? 'text-pink-600' : color === 'sky' ? 'text-sky-600' : color === 'emerald' ? 'text-emerald-600' : 'text-teal-600';
+  const bgClass = color === 'pink' ? 'bg-pink-100' : color === 'sky' ? 'bg-sky-100' : color === 'emerald' ? 'bg-emerald-100' : color === 'rose' ? 'bg-rose-100' : 'bg-teal-100';
+  const textClass = color === 'pink' ? 'text-pink-600' : color === 'sky' ? 'text-sky-600' : color === 'emerald' ? 'text-emerald-600' : color === 'rose' ? 'text-rose-600' : 'text-teal-600';
 
   return (
     <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -215,6 +228,7 @@ function PortalSettingsSection({ title, icon: Icon, color, user, pw, setPw, onSa
         <button type="submit" className={`mt-2 w-full py-2.5 rounded-xl font-bold text-xs text-white transition shadow-lg ${
           color === 'pink' ? 'bg-pink-500 hover:bg-pink-600 shadow-pink-500/20'
           : color === 'sky' ? 'bg-sky-500 hover:bg-sky-600 shadow-sky-500/20'
+          : color === 'rose' ? 'bg-rose-500 hover:bg-rose-600 shadow-rose-500/20'
           : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20'
         }`}>
           Update {title}
